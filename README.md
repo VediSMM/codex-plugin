@@ -4,11 +4,11 @@ VediSMM is a universal agent package: a native Codex/ChatGPT plugin plus a porta
 
 Client compatibility is documentation-based; live OAuth acceptance is still pending for each external client surface.
 
-Local integration readiness was verified on 2026-08-25 against the VediSMM server. The bidirectional parity gate covers the exact twelve-tool catalog, MCP protocol pair, and authoritative MCP contract version; accompanying local regressions cover REST/OpenAPI independently, security/OWASP, and native MySQL races. This is not evidence of merged or deployed release state, live third-party OAuth acceptance, or catalog availability.
+The package and server compatibility checks cover the fourteen-tool catalog, the MCP protocol pair, and MCP contract 1.3.0. Tests cover OAuth scope filtering, read-only calendar and CSV tools, and per-copy publishing status. Third-party catalog availability and account-specific client acceptance are verified separately.
 
 ## Cross-repository compatibility
 
-The public package contains a minimal [MCP contract snapshot](contracts/server-mcp-contract.json) exported from private server commit `2a58555869d2667ce77bb1e245a24d1b24698fd7`. It contains only the source anchor, authoritative MCP contract version, supported protocol versions, and public tool names. Package CI compares `compatibility.json` with that local snapshot and proves that a checked-in tool-drift mutation fails. It checks out no private repository and requires no Actions secret, so the same gate runs for public pull requests.
+The public package contains a minimal [MCP contract snapshot](contracts/server-mcp-contract.json) exported from private server commit `2ce8d5e299c5c09ef62a0a675b3eb1a017d36f65`. It contains only the source anchor, authoritative MCP contract version, supported protocol versions, and public tool names. Package CI compares `compatibility.json` with that local snapshot and proves that a checked-in tool-drift mutation fails. It checks out no private repository and requires no Actions secret, so the same gate runs for public pull requests.
 
 The private server CI remains authoritative: it checks the real `McpKernel` and production `ToolRegistry` against an exact package commit. Contract updates therefore follow this order: commit and review the private server source anchor; export only those public values into the package snapshot; run and publish the package checks; then update the private server workflow to the resulting exact package SHA. Package CI proves internal parity with the reviewed export, but cannot independently authenticate or regenerate private source; review of the source anchor plus the private server gate provides that trust boundary.
 
@@ -45,7 +45,7 @@ Open **Plugins**, install **VediSMM** when it is available to your account or wo
 
 ## What it does
 
-The `social-publishing` skill resolves a project, reads its current server profile and constraints, prepares variants and media, creates a tracked-by-default draft, runs preflight, displays the immutable summary, requests immediate confirmation, then publishes or schedules. It can also delete an existing remote publication after its own exact confirmation and read durable job status. A draft or an old confirmation never authorizes a changed snapshot.
+The `social-publishing` skill resolves a project, reads its current server profile and constraints, prepares variants and media, creates a tracked-by-default draft, runs preflight, displays the immutable summary, requests immediate confirmation, then publishes or schedules. It can also delete an existing remote publication after its own exact confirmation and read durable job status, including an outcome for each copy. Call `get_calendar_readiness` to see the upcoming copies affected by a connection problem and `preview_csv_content_plan` to validate CSV rows. Confirm batch scheduling or recovery of a particular skipped copy in the authenticated VediSMM calendar. A draft or an old confirmation never authorizes a changed snapshot.
 
 ## Starter scenarios
 

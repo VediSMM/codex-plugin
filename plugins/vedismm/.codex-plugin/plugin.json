@@ -1,6 +1,6 @@
 {
   "name": "vedismm",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Prepare, verify, and confirm VediSMM social publications in compatible agent clients.",
   "author": {
     "name": "VediSMM",
@@ -20,7 +20,7 @@
   "interface": {
     "displayName": "VediSMM",
     "shortDescription": "Prepare verified social publications.",
-    "longDescription": "Use VediSMM to prepare tracked social drafts, inspect immutable preflight results, and publish, schedule, or delete remote publications only after immediate confirmation.",
+    "longDescription": "Review VediSMM calendar readiness and CSV imports, prepare tracked social drafts, and publish, schedule, or delete exact preflight snapshots after immediate confirmation.",
     "developerName": "VediSMM",
     "category": "Productivity",
     "capabilities": [

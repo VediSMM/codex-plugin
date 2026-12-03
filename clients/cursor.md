@@ -1,6 +1,6 @@
 # Cursor
 
-**Compatibility:** Cursor is compatible with VediSMM 0.2.0. Cursor documents remote Streamable HTTP MCP with OAuth; the MCP authorization contract requires PKCE.
+**Compatibility:** Cursor is compatible with VediSMM 0.3.0. Cursor documents remote Streamable HTTP MCP with OAuth; the MCP authorization contract requires PKCE.
 
 ## Prerequisites
 
@@ -26,6 +26,8 @@ Open **Customize** → **MCP**, enable `vedismm`, and follow Cursor's browser OA
 Copy the complete [canonical `social-publishing` skill directory](../plugins/vedismm/skills/social-publishing/SKILL.md), including its `references/` directory, to `.cursor/skills/social-publishing/`. Cursor discovers it as an Agent Skill.
 
 ## Smoke test
+
+For calendar readiness, authorize `calendar:read` through the VediSMM OAuth flow. The linked canonical skill includes the CSV preview and the browser confirmation steps.
 
 > Show my VediSMM projects and their versions. Do not publish.
 

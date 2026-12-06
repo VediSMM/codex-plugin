@@ -4,7 +4,7 @@ VediSMM is a universal agent package: a native Codex/ChatGPT plugin plus a porta
 
 Client compatibility is documentation-based; live OAuth acceptance is still pending for each external client surface.
 
-The package and server compatibility checks cover the fourteen-tool catalog, the MCP protocol pair, and MCP contract 1.3.0. Tests cover OAuth scope filtering, read-only calendar and CSV tools, and per-copy publishing status. Third-party catalog availability and account-specific client acceptance are verified separately.
+The package and server compatibility checks cover the fourteen-tool catalog, the MCP protocol pair, and MCP contract 1.4.0. Tests cover OAuth scope filtering, read-only calendar and CSV tools, and per-copy publishing status. Third-party catalog availability and account-specific client acceptance are verified separately.
 
 ## Cross-repository compatibility
 

@@ -1,6 +1,6 @@
 # Immutable publication confirmation
 
-Call `preflight_publication` before every publish or schedule action. Present the returned snapshot without silently changing copy, media, destinations, links, options, or time.
+Call `preflight_publication` before every publish or schedule action. Present the returned snapshot without silently changing copy, media, destinations, links, options, or time. If the snapshot includes `first_comment_media`, show the image IDs and their media-library SHA-256 hashes in the confirmation.
 
 Ask for an immediate confirmation that identifies the exact current snapshot and action. A previous “publish it,” approval of a draft, or confirmation for a different time is insufficient. On any material change or expired/consumed approval token, create a new preflight and ask again.
 

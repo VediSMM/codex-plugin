@@ -27,6 +27,8 @@ For calendar readiness, authorize `calendar:read` through the VediSMM OAuth flow
 
 For connection or tool failures, use [canonical troubleshooting](../plugins/vedismm/skills/social-publishing/references/troubleshooting.md).
 
+**Agency accounts.** Sign in as an agency when the browser opens. If your client lets you specify scopes, request `agency:read` and add `agency:write` only when you need to send invitations or revoke access. After reviewing the consent screen, ask the client to list your agency invitations and client links. See the [agency workflow](../README.md#agency-accounts) for the three available tools.
+
 ## Official sources
 
 Verified: 2026-08-25.

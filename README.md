@@ -47,6 +47,16 @@ Open **Plugins**, install **VediSMM** when it is available to your account or wo
 
 The `social-publishing` skill resolves a project, reads its current server profile and constraints, prepares variants and media, creates a tracked-by-default draft, runs preflight, displays the immutable summary, requests immediate confirmation, then publishes or schedules. It can also delete an existing remote publication after its own exact confirmation and read durable job status, including an outcome for each copy. Call `get_calendar_readiness` to see the upcoming copies affected by a connection problem and `preview_csv_content_plan` to validate CSV rows. Confirm batch scheduling or recovery of a particular skipped copy in the authenticated VediSMM calendar. A draft or an old confirmation never authorizes a changed snapshot.
 
+## Agency accounts
+
+VediSMM MCP contract 1.5.0 adds account-specific tools for managing agency relationships. Use a compatible MCP client with browser OAuth. Sign in with the agency account and authorize `agency:read` for listing and `agency:write` for changes. The consent page shows which permissions match the account. Reconnect under the agency account if the client already has a regular account connection. Social publishing remains a separate workflow for regular accounts.
+
+- `list_agency_clients` lists the agency’s invitations and confirmed links. It supports pagination and a search query.
+- `invite_agency_client` sends an email to the confirmed address. Review the recipient before approving the send and check the returned `delivered` field.
+- `revoke_agency_client` withdraws a pending invitation or removes a confirmed link. Confirm its link ID with the user before calling.
+
+Recipients accept the invitation after signing in with their own account. Delegated access to the client dashboard is available in the browser after acceptance.
+
 ## Starter scenarios
 
 The plugin UI shows the first three prompts because the manifest permits at most three visible starters. All four supported scenarios are:

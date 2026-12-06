@@ -1,6 +1,6 @@
 # Other MCP clients
 
-**Compatibility:** A client is compatible with VediSMM 0.3.0 only if it implements remote Streamable HTTP MCP and the MCP OAuth authorization-code flow with PKCE/S256. A client without both capabilities is **not compatible with VediSMM 0.3.0**.
+**Compatibility:** A client is compatible with VediSMM 0.4.0 only if it implements remote Streamable HTTP MCP and the MCP OAuth authorization-code flow with PKCE/S256. A client without both capabilities is **not compatible with VediSMM 0.4.0**.
 
 ## Prerequisites
 
@@ -15,7 +15,7 @@ Enter these values in the client's remote MCP setup:
 - URL: `https://mcp.vedismm.ru/mcp`
 - Authentication: MCP OAuth with browser authorization and PKCE/S256
 
-Start the client's documented connect or authenticate action and finish the OAuth flow in the browser. If the client asks for an unsupported credential field instead of launching MCP OAuth, stop: it is not compatible with VediSMM 0.3.0.
+Start the client's documented connect or authenticate action and finish the OAuth flow in the browser. If the client asks for an unsupported credential field instead of launching MCP OAuth, stop: it is not compatible with VediSMM 0.4.0.
 
 If the client supports Agent Skills, install the complete [canonical `social-publishing` skill directory](../plugins/vedismm/skills/social-publishing/SKILL.md), including its references. Otherwise, load the [standalone skill](../dist/social-publishing.md) as client instructions. Do not recreate the workflow in client configuration.
 

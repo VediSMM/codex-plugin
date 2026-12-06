@@ -1,6 +1,6 @@
 # Claude Code
 
-**Compatibility:** Claude Code is compatible with VediSMM 0.3.0. Anthropic documents remote HTTP MCP servers and browser OAuth; the MCP authorization contract requires PKCE.
+**Compatibility:** Claude Code is compatible with VediSMM 0.4.0. Anthropic documents remote HTTP MCP servers and browser OAuth; the MCP authorization contract requires PKCE.
 
 ## Prerequisites
 

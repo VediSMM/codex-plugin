@@ -57,8 +57,8 @@ for relative_path in guide_paths:
         guide,
     ):
         fail(f"{relative_path} must link the canonical skill or standalone distribution")
-    if "compatibility:" not in lower or "vedismm 0.3.0" not in lower:
-        fail(f"{relative_path} must state explicit VediSMM 0.3.0 compatibility")
+    if "compatibility:" not in lower or "vedismm 0.4.0" not in lower:
+        fail(f"{relative_path} must state explicit VediSMM 0.4.0 compatibility")
     if "verified: 2026-08-25" not in lower:
         fail(f"{relative_path} must record the documentation verification date")
     if "../plugins/vedismm/skills/social-publishing/references/troubleshooting.md" not in guide:

@@ -1,6 +1,6 @@
 # Codex and ChatGPT
 
-**Compatibility:** Compatible with VediSMM 0.3.0 in Codex CLI and on Codex/ChatGPT surfaces where the VediSMM plugin is available. ChatGPT web must offer the plugin to your account or workspace; if it does not, that surface cannot use this package yet.
+**Compatibility:** Compatible with VediSMM 0.4.0 in Codex CLI and on Codex/ChatGPT surfaces where the VediSMM plugin is available. ChatGPT web must offer the plugin to your account or workspace; if it does not, that surface cannot use this package yet.
 
 ## Prerequisites
 

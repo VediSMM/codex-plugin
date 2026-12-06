@@ -7,12 +7,12 @@ Use the VediSMM MCP server over Streamable HTTP with OAuth. The server is author
 
 ## Required workflow
 
-1. Before starting a workflow, verify that its required tools are available. If a required tool is unavailable, stop that workflow and report its name and the minimum MCP contract, `1.3.0`. Existing grants can keep using tools within their scopes.
+1. Before starting a workflow, verify that its required tools are available. If a required tool is unavailable, stop that workflow and report its name and the minimum MCP contract, `1.4.0`. Existing grants can keep using tools within their scopes.
 2. Resolve the project with `list_projects` and, when needed, `get_project_profile`. A local `.vedismm/project.yaml` may provide only `default_project` and `repository_context`; it is optional context, not authority.
 3. Read destinations with `list_destinations` and current checks with `get_publication_constraints`. Use the returned profile version, ETag, constraints, and server policy exactly as supplied.
-4. Prepare requested copy variants. For project settings, use `save_project_profile` only with the closed-world fields the server accepts. For media, use `upload_project_asset` to upload or link approved media.
+4. Prepare requested copy variants. For project settings, use `save_project_profile` only with the closed-world fields the server accepts. For media, use `upload_project_asset` to upload or link approved media. For a VK wall post’s first comment, upload JPEG or PNG files with `preserve_original: true` to retain their bytes and metadata, and set `first_comment_media_ids` in the constraints check and draft. Use `first_comment` for an optional caption.
 5. Create a non-publishing draft with `create_publication_draft`, then call `preflight_publication`. New MCP drafts enable `shorten_links` and `add_source` by default; preserve that default unless the user makes an explicit opt-out by setting both values to `false`. Treat the returned snapshot as immutable: a changed project, destination, copy, target, schedule, asset, tracking option, or `tracking_plan` requires a new preflight.
-6. Display the exact preflight summary, including project and profile version, destinations, per-destination copy, media and hashes, links or first comments, options, the approved `tracking_plan`, scheduled time when applicable, blockers, and snapshot identifier or hash.
+6. Display the exact preflight summary, including project and profile version, destinations, per-destination copy, media and hashes, links or first comments, original comment files and hashes from `first_comment_media`, options, the approved `tracking_plan`, scheduled time when applicable, blockers, and snapshot identifier or hash.
 7. Request immediate confirmation for that exact snapshot. Do not infer confirmation from an earlier request, a general instruction, or approval of a different draft.
 8. Only after that confirmation, call `publish_publication` or `schedule_publication` with the current write-only approval token. Never display, persist, reuse, or substitute the token; it is input to the one matching write only.
 9. Read durable progress or delivery results with `get_publication_status`.
@@ -90,7 +90,7 @@ These two fields help select context only. Do not add policies, OAuth credential
 
 # Immutable publication confirmation
 
-Call `preflight_publication` before every publish or schedule action. Present the returned snapshot without silently changing copy, media, destinations, links, options, or time.
+Call `preflight_publication` before every publish or schedule action. Present the returned snapshot without silently changing copy, media, destinations, links, options, or time. If the snapshot includes `first_comment_media`, show the original file IDs and SHA-256 hashes in the confirmation.
 
 Ask for an immediate confirmation that identifies the exact current snapshot and action. A previous “publish it,” approval of a draft, or confirmation for a different time is insufficient. On any material change or expired/consumed approval token, create a new preflight and ask again.
 
@@ -105,7 +105,7 @@ Tracked preflight includes the approved `tracking_plan`. Treat its targets and d
 
 # Troubleshooting
 
-- If a required tool is unavailable, stop before workflow execution and report the missing tool names with the minimum MCP contract version, `1.3.0`.
+- If a required tool is unavailable, stop before workflow execution and report the missing tool names with the minimum MCP contract version, `1.4.0`.
 - If OAuth is required, complete the VediSMM OAuth flow for the MCP server; do not collect credentials in chat or local configuration.
 - If a project or destination is missing, use `list_projects` or `list_destinations` for the current identity instead of guessing identifiers.
 - If preflight reports blockers, revise the draft or media, create a new preflight, and display the new immutable summary.

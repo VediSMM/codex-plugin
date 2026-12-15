@@ -182,6 +182,10 @@ for phrase, label in (
     if phrase not in confirmation_reference_lower:
         fail(f"publication confirmation reference must preserve {label}")
 
+for term in ("vk_photo_layout", "carousel", "grid"):
+    if term not in skill or term not in confirmation_reference:
+        fail(f"missing VK layout guidance for {term}")
+
 skill_lower = skill.casefold()
 required_prohibition = "never use a pat, `request_api`, or a generic api proxy"
 if required_prohibition not in skill_lower:

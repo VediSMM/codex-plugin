@@ -4,13 +4,22 @@ VediSMM is a universal agent package: a native Codex/ChatGPT plugin plus a porta
 
 Client compatibility is documentation-based; live OAuth acceptance is still pending for each external client surface.
 
-The package and server compatibility checks cover the fourteen-tool catalog, the MCP protocol pair, and MCP contract 1.4.0. Tests cover OAuth scope filtering, read-only calendar and CSV tools, and per-copy publishing status. Third-party catalog availability and account-specific client acceptance are verified separately.
+The package and server compatibility checks cover the fourteen-tool catalog, the MCP protocol pair, and MCP contract 1.6.0. Tests cover OAuth scope filtering, read-only calendar and CSV tools, and per-copy publishing status. Third-party catalog availability and account-specific client acceptance are verified separately.
 
 ## Cross-repository compatibility
 
 The public package contains a minimal [MCP contract snapshot](contracts/server-mcp-contract.json) exported from private server commit `2ce8d5e299c5c09ef62a0a675b3eb1a017d36f65`. It contains only the source anchor, authoritative MCP contract version, supported protocol versions, and public tool names. Package CI compares `compatibility.json` with that local snapshot and proves that a checked-in tool-drift mutation fails. It checks out no private repository and requires no Actions secret, so the same gate runs for public pull requests.
 
 The private server CI remains authoritative: it checks the real `McpKernel` and production `ToolRegistry` against an exact package commit. Contract updates therefore follow this order: commit and review the private server source anchor; export only those public values into the package snapshot; run and publish the package checks; then update the private server workflow to the resulting exact package SHA. Package CI proves internal parity with the reviewed export, but cannot independently authenticate or regenerate private source; review of the source anchor plus the private server gate provides that trust boundary.
+
+## VK community photo layout
+
+For a regular community post with 2–10 photos and no video, use
+`vk_photo_layout` in `get_publication_constraints` and `create_publication_draft`.
+Choose `grid` to show the photos together or `carousel` for a slideshow.
+The default is a carousel. Confirm the returned choice in
+`preflight_publication` before publishing or scheduling. Other destinations
+keep their own media presentation.
 
 ## Install
 

@@ -1,7 +1,7 @@
 {
   "source_repository": "VediSMM/website",
-  "source_commit": "459ed3dc829f30a808b720500f1c7e560691ccc2",
-  "mcp_contract_version": "1.6.0",
+  "source_commit": "969ca2b829fa3194a758cad974d40e21aba2a0da",
+  "mcp_contract_version": "1.8.0",
   "protocol_versions": ["2025-06-18", "2026-07-28"],
   "required_tools": [
     "list_projects",

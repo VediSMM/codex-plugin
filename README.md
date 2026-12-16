@@ -4,7 +4,7 @@ VediSMM is a universal agent package: a native Codex/ChatGPT plugin plus a porta
 
 Client compatibility is documentation-based; live OAuth acceptance is still pending for each external client surface.
 
-The package and server compatibility checks cover the fourteen-tool catalog, the MCP protocol pair, and MCP contract 1.6.0. Tests cover OAuth scope filtering, read-only calendar and CSV tools, and per-copy publishing status. Third-party catalog availability and account-specific client acceptance are verified separately.
+The package and server compatibility checks cover the fourteen-tool catalog, the MCP protocol pair, and MCP contract 1.8.0. Tests cover OAuth scope filtering, read-only calendar and CSV tools, and per-copy publishing status. Third-party catalog availability and account-specific client acceptance are verified separately.
 
 ## Cross-repository compatibility
 
@@ -90,3 +90,9 @@ Before `publish_publication`, `schedule_publication`, or `delete_publication_eve
 - Terms: https://vedismm.ru/terms
 - Support: support@vedismm.ru
 - Source: https://github.com/VediSMM/codex-plugin
+
+## VK community stories
+
+Only on explicit request, set top-level `vk_story` to true in `get_publication_constraints` and `create_publication_draft` for a regular VK community post. The default is false. Show the value returned by `preflight_publication` and obtain confirmation for both the wall post and the linked story, including for scheduled posts. A changed choice requires fresh preflight and confirmation. Each successful wall post triggers a separate story using the first attachment (photo or MP4), or a text card without media. Check the story separately on failure. Never resend the wall post to retry a story.
+
+Show `comments_disabled_for` (VK or OK) and any `vk_photo_crops` for a VK carousel in the review. Confirm the selected communities and the first attachment. Keep the story off for personal pages and standalone stories.

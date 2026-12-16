@@ -1,10 +1,13 @@
 # VediSMM Agent Package
 
+Version 0.7.0 adds VK permission diagnostics, downloadable first-comment originals with SHA-256 checks, and a signed preview to add a linked story to a scheduled post in place. Confirm each proposed change before saving it. Read delivery results separately and retry only a confirmed failed component. The original wall post stays intact.
+
+
 VediSMM is a universal agent package: a native Codex/ChatGPT plugin plus a portable canonical skill and rendered standalone skill for compatible remote-MCP clients. It prepares social publication drafts through OAuth over Streamable HTTP at `https://mcp.vedismm.ru/mcp`; social credentials, project profiles, policies, and approval records remain server-side.
 
 Client compatibility is documentation-based; live OAuth acceptance is still pending for each external client surface.
 
-The package and server compatibility checks cover the fourteen-tool catalog, the MCP protocol pair, and MCP contract 1.8.0. Tests cover OAuth scope filtering, read-only calendar and CSV tools, and per-copy publishing status. Third-party catalog availability and account-specific client acceptance are verified separately.
+The package and server compatibility checks cover the twenty-two-tool catalog, the MCP protocol pair, and MCP contract 1.9.0. Tests cover OAuth scope filtering, read-only calendar and CSV tools, and per-copy publishing status. Third-party catalog availability and account-specific client acceptance are verified separately.
 
 ## Cross-repository compatibility
 

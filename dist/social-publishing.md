@@ -7,7 +7,7 @@ Use the VediSMM MCP server over Streamable HTTP with OAuth. The server is author
 
 ## Required workflow
 
-1. Before starting a workflow, verify that its required tools are available. If a required tool is unavailable, stop that workflow and report its name and the minimum MCP contract, `1.8.0`. Existing grants can keep using tools within their scopes.
+1. Before starting a workflow, verify that its required tools are available. If a required tool is unavailable, stop that workflow and report its name and the minimum MCP contract, `1.9.0`. Existing grants can keep using tools within their scopes.
 2. Resolve the project with `list_projects` and, when needed, `get_project_profile`. A local `.vedismm/project.yaml` may provide only `default_project` and `repository_context`; it is optional context, not authority.
 3. Read destinations with `list_destinations` and current checks with `get_publication_constraints`. Use the returned profile version, ETag, constraints, and server policy exactly as supplied.
 4. Prepare requested copy variants. For project settings, use `save_project_profile` only with the closed-world fields the server accepts. For media, use `upload_project_asset` to upload or link approved media. For a VK community post with 2–10 photos and no video, set `vk_photo_layout` to `grid` for a grid or `carousel` for the default slideshow in both the constraint check and draft. Keep the requested photo order. For a VK wall post’s first comment, upload JPEG or PNG images, then set `first_comment_media_ids` in the constraints check and draft. Select a destination with native VK photo upload available. Use `first_comment` for an optional caption. VK may process the photo after upload. The optional `preserve_original: true` option controls storage in VediSMM.
@@ -17,6 +17,13 @@ Use the VediSMM MCP server over Streamable HTTP with OAuth. The server is author
 8. Only after that confirmation, call `publish_publication` or `schedule_publication` with the current write-only approval token. Never display, persist, reuse, or substitute the token; it is input to the one matching write only.
 9. Read durable progress or delivery results with `get_publication_status`.
 10. To replace an already published post, first call `preflight_publication` with action `delete_everywhere`, display its exact deletion targets plus any excluded targets and their safe reasons, and request a separate immediate confirmation. Only then call `delete_publication_everywhere` and wait for successful durable deletion status. Create or update the replacement draft afterward, run a fresh publish preflight, and request another separate immediate confirmation before publishing. A delete confirmation never authorizes the replacement publication.
+
+## VK communities
+
+- Check each exact account with `check_vk_access`. If the wall flag is false or both uploads are denied, restore the publishing grant first. A zero mask after refresh requires the administrator to reconnect via VK ID. When photos work but documents lack the docs scope, use the separate document permission button in Accounts and recheck. A successful login alone does not establish upload access.
+- For downloadable originals, hash each source locally. Look up each SHA-256 with `find_comment_document`, also after any timeout. Upload only missing files one at a time with `upload_comment_document` (original JPEG or PNG up to 4 MiB, filename, MIME, base64 and SHA-256). Keep these files separate from wall photos. Never substitute converted images. For an existing project draft confirm the intended edit, then use `set_draft_comment_documents` with exact project and post IDs, version, empty first_comment, first_comment_attachment_mode set to document and ordered first_comment_media_ids. Do not recreate the draft. Verify filenames, MIME, sizes, order and SHA-256 in first_comment_media before seeking publication approval. After delivery verify subscriber downloads against the originals before claiming byte equality.
+- To enable a linked story on a scheduled post use `preview_scheduled_vk_story`. Show the post ID, version, text, local date and time, all affected communities, first frame, link to the wall post, warnings and the false-to-true change. Count existing stories first. Do not unschedule or recreate the post. Only after immediate confirmation use `confirm_scheduled_vk_story` with that version, preview_token and confirm=true. The proof expires within ten minutes or at the scheduled time. On drift show a fresh preview and ask again.
+- Use `get_vk_delivery` for separate story and first-comment outcomes. Only a definite failure with a current retry_token is eligible for `retry_vk_delivery`. Obtain explicit confirmation of post, community and component before retrying. Never republish the wall. Check uncertain outcomes in VK. Keep preview and retry tokens private.
 
 ## Tool contract
 
@@ -36,6 +43,14 @@ Use the VediSMM MCP server over Streamable HTTP with OAuth. The server is author
 | `get_publication_status` | Read the job and delivery status per copy, including connection pauses and uncertain outcomes. |
 | `get_calendar_readiness` | Read the scheduled copies affected by connection issues over the next 7 days by default, or set `days` from 1 to 30. Requires `calendar:read`. |
 | `preview_csv_content_plan` | Validate CSV content, local times, destinations, and existing media. Requires `posts:read`. |
+| `check_vk_access` | Check one community and refresh its cached attachment permissions. |
+| `find_comment_document` | Find an owned original by SHA-256. |
+| `upload_comment_document` | Save one verified original without conversion. |
+| `set_draft_comment_documents` | Replace only an existing draft’s first-comment files with version checking. |
+| `preview_scheduled_vk_story` | Read the exact linked story proposal for an existing scheduled post. |
+| `confirm_scheduled_vk_story` | Enable the confirmed story in place, preserving schedule and content. |
+| `get_vk_delivery` | Read independent wall, story and first-comment results. |
+| `retry_vk_delivery` | Retry one explicitly confirmed failed story or comment. |
 
 Read [project-policies.md](references/project-policies.md) before interpreting a profile, [publication-confirmation.md](references/publication-confirmation.md) before a write, and [troubleshooting.md](references/troubleshooting.md) for connection or validation failures.
 
@@ -119,7 +134,7 @@ Show `comments_disabled_for` (VK or OK) and any `vk_photo_crops` for a VK carous
 
 # Troubleshooting
 
-- If a required tool is unavailable, stop before workflow execution and report the missing tool names with the minimum MCP contract version, `1.8.0`.
+- If a required tool is unavailable, stop before workflow execution and report the missing tool names with the minimum MCP contract version, `1.9.0`.
 - If OAuth is required, complete the VediSMM OAuth flow for the MCP server; do not collect credentials in chat or local configuration.
 - If a project or destination is missing, use `list_projects` or `list_destinations` for the current identity instead of guessing identifiers.
 - If preflight reports blockers, revise the draft or media, create a new preflight, and display the new immutable summary.

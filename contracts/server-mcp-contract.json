@@ -1,7 +1,7 @@
 {
   "source_repository": "VediSMM/website",
-  "source_commit": "969ca2b829fa3194a758cad974d40e21aba2a0da",
-  "mcp_contract_version": "1.8.0",
+  "source_commit": "3ef7716d96913ad4e7a8e99873200fc074422f6d",
+  "mcp_contract_version": "1.9.0",
   "protocol_versions": ["2025-06-18", "2026-07-28"],
   "required_tools": [
     "list_projects",
@@ -17,6 +17,14 @@
     "delete_publication_everywhere",
     "get_publication_status",
     "get_calendar_readiness",
-    "preview_csv_content_plan"
+    "preview_csv_content_plan",
+    "check_vk_access",
+    "find_comment_document",
+    "upload_comment_document",
+    "set_draft_comment_documents",
+    "preview_scheduled_vk_story",
+    "confirm_scheduled_vk_story",
+    "get_vk_delivery",
+    "retry_vk_delivery"
   ]
 }

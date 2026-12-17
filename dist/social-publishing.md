@@ -7,7 +7,7 @@ Use the VediSMM MCP server over Streamable HTTP with OAuth. The server is author
 
 ## Required workflow
 
-1. Before starting a workflow, verify that its required tools are available. If a required tool is unavailable, stop that workflow and report its name and the minimum MCP contract, `1.9.0`. Existing grants can keep using tools within their scopes.
+1. Before starting a workflow, verify that its required tools are available. If a required tool is unavailable, stop that workflow and report its name and the minimum MCP contract, `1.10.0`. Existing grants can keep using tools within their scopes.
 2. Resolve the project with `list_projects` and, when needed, `get_project_profile`. A local `.vedismm/project.yaml` may provide only `default_project` and `repository_context`; it is optional context, not authority.
 3. Read destinations with `list_destinations` and current checks with `get_publication_constraints`. Use the returned profile version, ETag, constraints, and server policy exactly as supplied.
 4. Prepare requested copy variants. For project settings, use `save_project_profile` only with the closed-world fields the server accepts. For media, use `upload_project_asset` to upload or link approved media. For a VK community post with 2–10 photos and no video, set `vk_photo_layout` to `grid` for a grid or `carousel` for the default slideshow in both the constraint check and draft. Keep the requested photo order. For a VK wall post’s first comment, upload JPEG or PNG images, then set `first_comment_media_ids` in the constraints check and draft. Select a destination with native VK photo upload available. Use `first_comment` for an optional caption. VK may process the photo after upload. The optional `preserve_original: true` option controls storage in VediSMM.
@@ -90,6 +90,12 @@ Only on explicit request, set top-level `vk_story` to true in `get_publication_c
 
 Show `comments_disabled_for` (VK or OK) and any `vk_photo_crops` for a VK carousel in the review. Confirm the selected communities and the first attachment. Keep the story off for personal pages and standalone stories.
 
+## VK community message button
+
+Only on explicit request, pass `vk_message_button` as a top-level boolean to `get_publication_constraints` and `create_publication_draft`. Confirm the exact VK ID communities, enabled messages and 1–10 photos without video. Explain that the button opens each publishing community’s own chat. Check the returned flag on the draft and in `preflight_publication`. Show the button choice with the media and destinations before approval. If it changes, repeat preflight and obtain fresh approval. A warning about an unconfirmed button on a published post must never trigger a repost.
+
+After publishing, check each target’s `vk_message_button_status` with `get_vk_delivery`. Report `confirmed` only if returned. For `unconfirmed`, share the existing wall URL and ask the author to check VK. Never resend the wall post for a missing button. Other destinations return `not_requested`.
+
 
 ---
 
@@ -129,12 +135,18 @@ Only on explicit request, set top-level `vk_story` to true in `get_publication_c
 
 Show `comments_disabled_for` (VK or OK) and any `vk_photo_crops` for a VK carousel in the review. Confirm the selected communities and the first attachment. Keep the story off for personal pages and standalone stories.
 
+## VK community message button
+
+Only on explicit request, pass `vk_message_button` as a top-level boolean to `get_publication_constraints` and `create_publication_draft`. Confirm the exact VK ID communities, enabled messages and 1–10 photos without video. Explain that the button opens each publishing community’s own chat. Check the returned flag on the draft and in `preflight_publication`. Show the button choice with the media and destinations before approval. If it changes, repeat preflight and obtain fresh approval. A warning about an unconfirmed button on a published post must never trigger a repost.
+
+After publishing, check each target’s `vk_message_button_status` with `get_vk_delivery`. Report `confirmed` only if returned. For `unconfirmed`, share the existing wall URL and ask the author to check VK. Never resend the wall post for a missing button. Other destinations return `not_requested`.
+
 
 ---
 
 # Troubleshooting
 
-- If a required tool is unavailable, stop before workflow execution and report the missing tool names with the minimum MCP contract version, `1.9.0`.
+- If a required tool is unavailable, stop before workflow execution and report the missing tool names with the minimum MCP contract version, `1.10.0`.
 - If OAuth is required, complete the VediSMM OAuth flow for the MCP server; do not collect credentials in chat or local configuration.
 - If a project or destination is missing, use `list_projects` or `list_destinations` for the current identity instead of guessing identifiers.
 - If preflight reports blockers, revise the draft or media, create a new preflight, and display the new immutable summary.

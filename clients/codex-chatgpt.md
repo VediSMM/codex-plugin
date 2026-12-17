@@ -1,6 +1,6 @@
 # Codex and ChatGPT
 
-**Compatibility:** Compatible with VediSMM 0.7.0 in Codex CLI and on Codex/ChatGPT surfaces where the VediSMM plugin is available. ChatGPT web must offer the plugin to your account or workspace; if it does not, that surface cannot use this package yet.
+**Compatibility:** Compatible with VediSMM 0.8.0 in Codex CLI and on Codex/ChatGPT surfaces where the VediSMM plugin is available. ChatGPT web must offer the plugin to your account or workspace; if it does not, that surface cannot use this package yet.
 
 ## Prerequisites
 
@@ -32,6 +32,8 @@ For calendar readiness, authorize `calendar:read` through the VediSMM OAuth flow
 > Show my VediSMM projects and their versions. Do not publish.
 
 For connection or tool failures, use [canonical troubleshooting](../plugins/vedismm/skills/social-publishing/references/troubleshooting.md).
+
+For VK community posts with photos, review the optional `vk_message_button` in the draft and preflight before confirming.
 
 ## Official sources
 

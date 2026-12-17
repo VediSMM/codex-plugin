@@ -1,6 +1,6 @@
 # Claude Code
 
-**Compatibility:** Claude Code is compatible with VediSMM 0.7.0. Anthropic documents remote HTTP MCP servers and browser OAuth; the MCP authorization contract requires PKCE.
+**Compatibility:** Claude Code is compatible with VediSMM 0.8.0. Anthropic documents remote HTTP MCP servers and browser OAuth; the MCP authorization contract requires PKCE.
 
 ## Prerequisites
 
@@ -26,6 +26,8 @@ For calendar readiness, authorize `calendar:read` through the VediSMM OAuth flow
 > Show my VediSMM projects and their versions. Do not publish.
 
 For connection or tool failures, use [canonical troubleshooting](../plugins/vedismm/skills/social-publishing/references/troubleshooting.md).
+
+For VK community posts with photos, review the optional `vk_message_button` in the draft and preflight before confirming.
 
 ## Official sources
 

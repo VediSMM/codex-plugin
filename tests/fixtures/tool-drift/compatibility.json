@@ -1,6 +1,6 @@
 {
-  "package_version": "0.8.0",
-  "min_mcp_contract": "1.10.0",
+  "package_version": "0.9.0",
+  "min_mcp_contract": "1.11.0",
   "protocol_versions": ["2025-06-18", "2026-07-28"],
   "required_tools": [
     "list_projects_v2",
@@ -15,7 +15,7 @@
     "schedule_publication",
     "delete_publication_everywhere",
     "get_publication_status",
-    "get_calendar_readiness",
+    "get_calendar_readiness","get_audience_report",
     "preview_csv_content_plan",
     "check_vk_access",
     "find_comment_document",

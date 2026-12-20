@@ -1,6 +1,6 @@
 # Codex and ChatGPT
 
-**Compatibility:** Compatible with VediSMM 0.8.0 in Codex CLI and on Codex/ChatGPT surfaces where the VediSMM plugin is available. ChatGPT web must offer the plugin to your account or workspace; if it does not, that surface cannot use this package yet.
+**Compatibility:** Compatible with VediSMM 0.9.0 in Codex CLI and on Codex/ChatGPT surfaces where the VediSMM plugin is available. ChatGPT web must offer the plugin to your account or workspace; if it does not, that surface cannot use this package yet.
 
 ## Prerequisites
 
@@ -27,7 +27,7 @@ The plugin loads the [canonical `social-publishing` skill](../plugins/vedismm/sk
 
 ## Smoke test
 
-For calendar readiness, authorize `calendar:read` through the VediSMM OAuth flow. The linked canonical skill includes the CSV preview and the browser confirmation steps.
+For audience reports, authorize `analytics:read` via OAuth. For calendar readiness, authorize `calendar:read` through the VediSMM OAuth flow. The linked canonical skill includes the CSV preview and the browser confirmation steps.
 
 > Show my VediSMM projects and their versions. Do not publish.
 

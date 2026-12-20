@@ -182,6 +182,10 @@ for phrase, label in (
     if phrase not in confirmation_reference_lower:
         fail(f"publication confirmation reference must preserve {label}")
 
+for term in ("get_audience_report", "analytics:read", "paired", "has_more"):
+    if term not in skill:
+        fail(f"missing audience report guidance for {term}")
+
 for term in ("vk_photo_layout", "carousel", "grid", "vk_story", "vk_message_button", "comments_disabled_for", "vk_photo_crops"):
     if term not in skill or term not in confirmation_reference:
         fail(f"missing VK layout guidance for {term}")

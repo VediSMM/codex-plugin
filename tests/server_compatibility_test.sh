@@ -82,10 +82,10 @@ if set(snapshot) != expected_snapshot_keys:
     )
 if snapshot["source_repository"] != "VediSMM/website":
     fail("public snapshot must identify VediSMM/website as its private source")
-if snapshot["source_commit"] != "f05070a7ae8dd30e1d8426ef7aa06619d320f943":
+if snapshot["source_commit"] != "f1922ca33b3474384e084060e35c5846af507368":
     fail(
         "public snapshot must be anchored to reviewed server commit "
-        "f05070a7ae8dd30e1d8426ef7aa06619d320f943"
+        "f1922ca33b3474384e084060e35c5846af507368"
     )
 if re.fullmatch(
     r"(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)",

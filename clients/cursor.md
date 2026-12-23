@@ -1,6 +1,6 @@
 # Cursor
 
-**Compatibility:** Cursor is compatible with VediSMM 0.9.0. Cursor documents remote Streamable HTTP MCP with OAuth; the MCP authorization contract requires PKCE.
+**Compatibility:** Cursor is compatible with VediSMM 0.9.1. Cursor documents remote Streamable HTTP MCP with OAuth; the MCP authorization contract requires PKCE.
 
 ## Prerequisites
 

@@ -1,6 +1,6 @@
 {
-  "package_version": "0.9.1",
-  "min_mcp_contract": "1.11.0",
+  "package_version": "0.10.0",
+  "min_mcp_contract": "1.12.0",
   "protocol_versions": ["2025-06-18", "2026-07-28"],
   "required_tools": [
     "list_projects_v2",

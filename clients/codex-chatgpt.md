@@ -1,6 +1,6 @@
 # Codex and ChatGPT
 
-**Compatibility:** Compatible with VediSMM 0.9.1 in Codex CLI and on Codex/ChatGPT surfaces where the VediSMM plugin is available. ChatGPT web must offer the plugin to your account or workspace; if it does not, that surface cannot use this package yet.
+**Compatibility:** Compatible with VediSMM 0.10.0 in Codex CLI and on Codex/ChatGPT surfaces where the VediSMM plugin is available. ChatGPT web must offer the plugin to your account or workspace; if it does not, that surface cannot use this package yet.
 
 ## Prerequisites
 
@@ -42,3 +42,7 @@ Verified: 2026-08-25.
 - [OpenAI plugin installation and activation](https://learn.chatgpt.com/docs/plugins)
 - [OpenAI MCP transport, configuration, and OAuth](https://learn.chatgpt.com/docs/extend/mcp)
 - [OpenAI plugin OAuth and PKCE contract](https://developers.openai.com/plugins/build/auth)
+
+## Agency publishing
+
+Reconnect with the agency login after the workspace owner enables ChatGPT and API. Check that the consent includes `agency:read`, `agency:content` and the requested project and post scopes. Ask ChatGPT to list clients, select the named client, list its projects and prepare a draft. Confirm the workspace, destinations, content and schedule before approving. A site token belongs on the private server only.

@@ -25,6 +25,8 @@ The plugin loads the [canonical `social-publishing` skill](../plugins/vedismm/sk
 - **Codex CLI:** invoke `$social-publishing` if automatic selection does not occur.
 - **ChatGPT:** type `@`, select **VediSMM**, then select the bundled `social-publishing` skill.
 
+**Agency publishing.** Reconnect with the agency login after the workspace owner enables ChatGPT and API. Check that the consent includes `agency:read`, `agency:content` and the requested project and post scopes. Ask ChatGPT to list clients, select the named client, list its projects and prepare a draft. Confirm the workspace, destinations, content and schedule before approving. A site token belongs on the private server only.
+
 ## Smoke test
 
 For audience reports, authorize `analytics:read` via OAuth. For calendar readiness, authorize `calendar:read` through the VediSMM OAuth flow. The linked canonical skill includes the CSV preview and the browser confirmation steps.
@@ -42,7 +44,3 @@ Verified: 2026-08-25.
 - [OpenAI plugin installation and activation](https://learn.chatgpt.com/docs/plugins)
 - [OpenAI MCP transport, configuration, and OAuth](https://learn.chatgpt.com/docs/extend/mcp)
 - [OpenAI plugin OAuth and PKCE contract](https://developers.openai.com/plugins/build/auth)
-
-## Agency publishing
-
-Reconnect with the agency login after the workspace owner enables ChatGPT and API. Check that the consent includes `agency:read`, `agency:content` and the requested project and post scopes. Ask ChatGPT to list clients, select the named client, list its projects and prepare a draft. Confirm the workspace, destinations, content and schedule before approving. A site token belongs on the private server only.

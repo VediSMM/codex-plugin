@@ -5045,6 +5045,17 @@
                   "null"
                 ]
               },
+              "agency_access_id": {
+                "description": "Current access_id for that same client.",
+                "pattern": "^[a-f0-9]{32}$",
+                "type": "string"
+              },
+              "agency_client_id": {
+                "description": "Explicitly selected client_id from list_agency_clients. Never guess.",
+                "maximum": 9007199254740991,
+                "minimum": 1,
+                "type": "integer"
+              },
               "editorial_policy": {
                 "additionalProperties": false,
                 "properties": {
@@ -5972,7 +5983,9 @@
               "slug",
               "name",
               "timezone",
-              "language"
+              "language",
+              "agency_client_id",
+              "agency_access_id"
             ],
             "type": "object"
           },
@@ -5987,6 +6000,17 @@
                   "integer",
                   "null"
                 ]
+              },
+              "agency_access_id": {
+                "description": "Current access_id for that same client.",
+                "pattern": "^[a-f0-9]{32}$",
+                "type": "string"
+              },
+              "agency_client_id": {
+                "description": "Explicitly selected client_id from list_agency_clients. Never guess.",
+                "maximum": 9007199254740991,
+                "minimum": 1,
+                "type": "integer"
               },
               "editorial_policy": {
                 "additionalProperties": false,
@@ -6924,7 +6948,9 @@
             "required": [
               "mode",
               "project_id",
-              "version"
+              "version",
+              "agency_client_id",
+              "agency_access_id"
             ],
             "type": "object"
           }
@@ -10390,6 +10416,17 @@
           {
             "additionalProperties": false,
             "properties": {
+              "agency_access_id": {
+                "description": "Current access_id for that same client.",
+                "pattern": "^[a-f0-9]{32}$",
+                "type": "string"
+              },
+              "agency_client_id": {
+                "description": "Explicitly selected client_id from list_agency_clients. Never guess.",
+                "maximum": 9007199254740991,
+                "minimum": 1,
+                "type": "integer"
+              },
               "media_id": {
                 "maximum": 9007199254740991,
                 "minimum": 1,
@@ -10452,13 +10489,26 @@
               "project_id",
               "media_id",
               "role",
-              "provenance"
+              "provenance",
+              "agency_client_id",
+              "agency_access_id"
             ],
             "type": "object"
           },
           {
             "additionalProperties": false,
             "properties": {
+              "agency_access_id": {
+                "description": "Current access_id for that same client.",
+                "pattern": "^[a-f0-9]{32}$",
+                "type": "string"
+              },
+              "agency_client_id": {
+                "description": "Explicitly selected client_id from list_agency_clients. Never guess.",
+                "maximum": 9007199254740991,
+                "minimum": 1,
+                "type": "integer"
+              },
               "data_base64": {
                 "maxLength": 1398104,
                 "minLength": 4,
@@ -10551,7 +10601,9 @@
               "mime_type",
               "data_base64",
               "role",
-              "provenance"
+              "provenance",
+              "agency_client_id",
+              "agency_access_id"
             ],
             "type": "object"
           }
@@ -15834,23 +15886,16 @@
               "action": {
                 "const": "publish"
               },
-              "post_id": {
+              "agency_access_id": {
+                "description": "Current access_id for that same client.",
+                "pattern": "^[a-f0-9]{32}$",
+                "type": "string"
+              },
+              "agency_client_id": {
+                "description": "Explicitly selected client_id from list_agency_clients. Never guess.",
                 "maximum": 9007199254740991,
                 "minimum": 1,
                 "type": "integer"
-              }
-            },
-            "required": [
-              "post_id",
-              "action"
-            ],
-            "type": "object"
-          },
-          {
-            "additionalProperties": false,
-            "properties": {
-              "action": {
-                "const": "delete_everywhere"
               },
               "post_id": {
                 "maximum": 9007199254740991,
@@ -15860,7 +15905,40 @@
             },
             "required": [
               "post_id",
-              "action"
+              "action",
+              "agency_client_id",
+              "agency_access_id"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "action": {
+                "const": "delete_everywhere"
+              },
+              "agency_access_id": {
+                "description": "Current access_id for that same client.",
+                "pattern": "^[a-f0-9]{32}$",
+                "type": "string"
+              },
+              "agency_client_id": {
+                "description": "Explicitly selected client_id from list_agency_clients. Never guess.",
+                "maximum": 9007199254740991,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "post_id": {
+                "maximum": 9007199254740991,
+                "minimum": 1,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "post_id",
+              "action",
+              "agency_client_id",
+              "agency_access_id"
             ],
             "type": "object"
           },
@@ -15869,6 +15947,17 @@
             "properties": {
               "action": {
                 "const": "schedule"
+              },
+              "agency_access_id": {
+                "description": "Current access_id for that same client.",
+                "pattern": "^[a-f0-9]{32}$",
+                "type": "string"
+              },
+              "agency_client_id": {
+                "description": "Explicitly selected client_id from list_agency_clients. Never guess.",
+                "maximum": 9007199254740991,
+                "minimum": 1,
+                "type": "integer"
               },
               "post_id": {
                 "maximum": 9007199254740991,
@@ -15885,7 +15974,9 @@
             "required": [
               "post_id",
               "action",
-              "scheduled_at"
+              "scheduled_at",
+              "agency_client_id",
+              "agency_access_id"
             ],
             "type": "object"
           }

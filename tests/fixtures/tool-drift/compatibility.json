@@ -1,6 +1,6 @@
 {
-  "package_version": "0.10.0",
-  "min_mcp_contract": "1.12.0",
+  "package_version": "0.11.0",
+  "min_mcp_contract": "1.13.0",
   "protocol_versions": ["2025-06-18", "2026-07-28"],
   "required_tools": [
     "list_projects_v2",
@@ -17,6 +17,13 @@
     "get_publication_status",
     "get_calendar_readiness","get_audience_report",
     "preview_csv_content_plan",
+    "list_rss_sources",
+    "get_rss_source",
+    "preview_rss_source",
+    "create_rss_source",
+    "update_rss_source",
+    "pause_rss_source",
+    "delete_rss_source",
     "check_vk_access",
     "find_comment_document",
     "upload_comment_document",

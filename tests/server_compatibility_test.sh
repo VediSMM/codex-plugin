@@ -82,10 +82,10 @@ if set(snapshot) != expected_snapshot_keys:
     )
 if snapshot["source_repository"] != "VediSMM/website":
     fail("public snapshot must identify VediSMM/website as its private source")
-if snapshot["source_commit"] != "e61a581081644807d5a6048987b5c92c6d2125f9":
+if snapshot["source_commit"] != "6e58cb3e66252de46ad34b7bf768baf813408207":
     fail(
         "public snapshot must be anchored to reviewed server commit "
-        "e61a581081644807d5a6048987b5c92c6d2125f9"
+        "6e58cb3e66252de46ad34b7bf768baf813408207"
     )
 if re.fullmatch(
     r"(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)",
@@ -132,6 +132,32 @@ if missing or undocumented:
             separators=(",", ":"),
         )
     )
+
+catalog = read_object(snapshot_path.with_name("tools.json"), "MCP tools")
+workspace = {tool["name"]: tool for tool in catalog["workspace"]}
+agency = {tool["name"] for tool in catalog["agency"]}
+if set(workspace) != set(snapshot_tools):
+    fail("workspace tools must match the reviewed snapshot")
+reads = {"list_rss_sources", "get_rss_source", "preview_rss_source"}
+writes = {"create_rss_source", "update_rss_source", "pause_rss_source", "delete_rss_source"}
+for name in reads | writes:
+    if name not in workspace or name in agency:
+        fail(f"{name} must be limited to the owner workspace")
+    tool = workspace[name]
+    scopes = ["posts:read"] if name in reads else ["posts:write", "posts:publish"]
+    if tool["_meta"]["com.vedismm/requiredScopes"] != scopes:
+        fail(f"{name} OAuth scope drift")
+    if tool["annotations"]["readOnlyHint"] != (name in reads):
+        fail(f"{name} read-only annotation drift")
+    if name in writes:
+        schema = tool["inputSchema"]
+        required = {"confirm", "idempotency_key"}
+        if name != "create_rss_source":
+            required.update({"id", "version"})
+        if name in {"create_rss_source", "update_rss_source"}:
+            required.add("preview_token")
+        if not required.issubset(schema["required"]) or schema["properties"]["confirm"].get("const") is not True:
+            fail(f"{name} must enforce approval and preconditions")
 
 print(
     "public MCP snapshot parity: PASS "

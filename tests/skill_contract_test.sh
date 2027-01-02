@@ -95,6 +95,12 @@ def section(heading: str) -> str:
     return match.group(1)
 
 
+rss = section("RSS and Atom")
+for term in ("posts:read", "posts:write", "posts:publish", "preview_token", "expires_at",
+             "source_id", "version", "untrusted data", "immediate confirmation", "confirm: true",
+             "idempotency_key", "automatically publish", "resumes a paused source"):
+    if term not in rss:
+        fail(f"RSS workflow must explain {term}")
 workflow = section("Required workflow")
 tool_contract = section("Tool contract")
 confirmation_boundary = section("Confirmation boundary")

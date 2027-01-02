@@ -1,5 +1,7 @@
 # VediSMM Agent Package
 
+Version 0.11.0 adds seven RSS and Atom tools with owner confirmation for recurring actions.
+
 Version 0.9.1 explains VK attachment failures and safe first-comment retries. Version 0.9.0 adds read-only audience reports by network and account with OAuth analytics:read. Version 0.8.0 introduced VK permission diagnostics, downloadable first-comment originals with SHA-256 checks, and a signed preview to add a linked story to a scheduled post in place. Confirm each proposed change before saving it. Read delivery results separately and retry only a confirmed failed component. The original wall post stays intact.
 
 
@@ -7,7 +9,7 @@ VediSMM is a universal agent package: a native Codex/ChatGPT plugin plus a porta
 
 Client compatibility is documentation-based; live OAuth acceptance is still pending for each external client surface.
 
-The package and server compatibility checks cover the twenty-three-tool catalog, the MCP protocol pair, and MCP contract 1.12.0. Tests cover OAuth scope filtering, read-only calendar and CSV tools, and per-copy publishing status. Third-party catalog availability and account-specific client acceptance are verified separately.
+The package and server compatibility checks cover the thirty-tool catalog, the MCP protocol pair, and MCP contract 1.13.0. Tests cover OAuth scope filtering, read-only calendar and CSV tools, and per-copy publishing status. Third-party catalog availability and account-specific client acceptance are verified separately.
 
 ## Cross-repository compatibility
 
@@ -126,4 +128,8 @@ For a community connection, direct the owner to [account settings](https://vedis
 ## Threads delivery
 
 Check `get_publication_status` for the individual target. A container ID alone cannot confirm publication. For unknown outcomes, check the profile before proposing another attempt. If the connection needs renewal, ask the owner to reconnect through OAuth in VediSMM.
+
+## RSS and Atom
+
+Use the owner's workspace. Preview changes, show examples, schedule, mode and destinations, and ask for explicit approval of recurring actions. Never request a private feed URL in chat. Refresh expired previews and obtain approval again.
 <!-- vedismm:end -->
